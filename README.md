@@ -1,10 +1,10 @@
 # 🧠 LLM Hallucination Checker
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue?logo=python)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Live-red?logo=streamlit)](https://YOUR-STREAMLIT-URL-HERE)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-Transformers-orange)](https://huggingface.co/facebook/bart-large-mnli)
-[![FAISS](https://img.shields.io/badge/FAISS-Vector%20Search-yellow)](https://github.com/facebookresearch/faiss)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-yellow?logo=huggingface&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-lightgrey)
+![Streamlit](https://img.shields.io/badge/Streamlit-red?logo=streamlit&logoColor=white)
+[![Live](https://img.shields.io/badge/Live-Streamlit-red?logo=streamlit&logoColor=white)](https://llm-hallucination-checker-bynishi.streamlit.app/)
 
 An end-to-end pipeline to detect hallucinations in LLM-generated answers by decomposing responses into atomic factual claims, retrieving Wikipedia evidence via semantic search, and verifying each claim using a transformer-based NLI model.
 
@@ -12,11 +12,24 @@ An end-to-end pipeline to detect hallucinations in LLM-generated answers by deco
 
 ---
 
-## 🔍 The Problem
+## 📌 Overview
 
 Large Language Models frequently generate confident-sounding but factually incorrect statements — a phenomenon known as **hallucination**. This is a critical failure mode in production AI systems, especially in healthcare, legal, and educational contexts.
 
 This project implements a **post-processing safety layer** that evaluates any LLM output for factual grounding before it reaches end users.
+
+---
+
+## ✨ Features
+
+- **Claim-level decomposition** — verifies each sentence independently, not the response as a whole
+- **Semantic retrieval** — FAISS vector search finds the most relevant Wikipedia evidence per claim
+- **NLI-based verification** — `facebook/bart-large-mnli` classifies each claim as Entailment, Neutral, or Contradiction
+- **Interpretable scoring** — weighted hallucination score (0–1) with confidence per claim
+- **Pronoun normalization** — resolves "He/She/They" references before verification for accuracy
+- **Multi-fallback Wikipedia fetch** — handles disambiguation, fuzzy matching, and partial titles
+- **Model-agnostic** — works on output from any LLM (GPT, Gemini, Claude, Llama, etc.)
+- **Deployed Streamlit app** — real-time claim-by-claim breakdown with colour-coded verdicts
 
 ---
 
@@ -58,53 +71,6 @@ LLM Output + Topic
 
 ---
 
-## ✨ Features
-
-- **Claim-level decomposition** — verifies each sentence independently, not the response as a whole
-- **Semantic retrieval** — FAISS vector search finds the most relevant Wikipedia evidence per claim
-- **NLI-based verification** — `facebook/bart-large-mnli` classifies each claim as Entailment, Neutral, or Contradiction
-- **Interpretable scoring** — weighted hallucination score (0–1) with confidence per claim
-- **Pronoun normalization** — resolves "He/She/They" references before verification for accuracy
-- **Multi-fallback Wikipedia fetch** — handles disambiguation, fuzzy matching, and partial titles
-- **Model-agnostic** — works on output from any LLM (GPT, Gemini, Claude, Llama, etc.)
-- **Deployed Streamlit app** — real-time claim-by-claim breakdown with colour-coded verdicts
-
----
-
-## 📁 Project Structure
-
-```
-LLM-HALLUCINATION-CHECKER/
-├── .streamlit/
-│   └── config.toml                       
-├── hallucination_checker/   
-│   ├── __init__.py          
-│   ├── claim_splitter.py    
-│   ├── nli_verifier.py      
-│   ├── retriever.py         
-│   └── scorer.py            
-├── .gitignore               
-├── app.py                   
-├── LLM_Hallucination.ipynb  
-├── README.md                
-└── requirements.txt         
-```
-
----
-
-## 🚀 Run Locally
-
-```bash
-git clone https://github.com/nishi-0212/LLM-Hallucination-Checker.git
-cd LLM-Hallucination-Checker
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-> First run downloads `facebook/bart-large-mnli` (~1.6GB) and `all-MiniLM-L6-v2` (~90MB) automatically.
-
----
-
 ## 💡 Example
 
 **Input:**
@@ -125,7 +91,56 @@ Answer: Alan Turing was a British mathematician. He invented the iPhone in 1950.
 
 ---
 
-## ⚙️ Tech Stack
+## 📁 Project Structure
+
+```
+llm-hallucination-checker/
+├── hallucination_checker/   
+│   ├── __init__.py          
+│   ├── claim_splitter.py    
+│   ├── nli_verifier.py      
+│   ├── retriever.py         
+│   └── scorer.py            
+├── .gitignore               
+├── app.py                   
+├── LLM_Hallucination.ipynb  
+├── README.md                
+└── requirements.txt         
+```
+
+---
+
+## 🚀 Run Locally
+
+```bash
+git clone https://github.com/nishi-0212/llm-hallucination-checker.git
+cd llm-hallucination-checker
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+> First run downloads `facebook/bart-large-mnli` (~1.6GB) and `all-MiniLM-L6-v2` (~90MB) automatically.
+
+---
+
+## 🔧 Tech Stack
+
+### 🧩 Languages
+![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)
+
+### 🧠 AI & LLMs
+![HuggingFace](https://img.shields.io/badge/HuggingFace-yellow?logo=huggingface&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-red?logo=pytorch&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-lightgrey)
+![NLTK](https://img.shields.io/badge/NLTK-green)
+
+### 📊 Data & Storage
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Wikipedia API](https://img.shields.io/badge/Wikipedia%20API-black?logo=wikipedia&logoColor=white)
+
+### 🧰 Tools & Deployment
+![Streamlit](https://img.shields.io/badge/Streamlit-red?logo=streamlit&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-orange?logo=jupyter&logoColor=white)
 
 | Component | Tool |
 |-----------|------|
@@ -135,21 +150,3 @@ Answer: Alan Turing was a British mathematician. He invented the iPhone in 1950.
 | NLI model | `facebook/bart-large-mnli` |
 | Evidence source | Wikipedia API |
 | App framework | Streamlit |
-
----
-
-## 📦 Installation
-
-```
-transformers>=4.38.0
-sentence-transformers>=2.5.0
-faiss-cpu>=1.7.4
-wikipedia>=1.4.0
-nltk>=3.8.1
-streamlit>=1.32.0
-torch>=2.1.0
-numpy>=1.24.0
-```
-
----
-
